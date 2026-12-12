@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pwsh -NoProfile -File scripts/run-on-d.ps1 vite --host=127.0.0.1 --port=5173",
+    "dev": "pwsh -NoProfile -File scripts/run-on-d.ps1 vite",
     "build": "pwsh -NoProfile -File scripts/run-on-d.ps1 tsc --noEmit && pwsh -NoProfile -File scripts/run-on-d.ps1 vite build",
     "preview": "pwsh -NoProfile -File scripts/run-on-d.ps1 vite preview",
     "test": "pwsh -NoProfile -File scripts/run-on-d.ps1 vitest run",

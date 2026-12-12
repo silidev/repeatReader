@@ -3,6 +3,10 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   base: './',
+  server: {
+    host: '127.0.0.1',
+    port: 5173
+  },
   resolve: {
     preserveSymlinks: true
   },
