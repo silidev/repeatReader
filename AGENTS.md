@@ -2,7 +2,7 @@
 
 ## Project Overview
 - Source: `L:\Dropbox\Prog\antigravity\repeatReader`
-- Offloaded on `D:\` (Regel 32, zero junctions/large folders inside Dropbox):
+- Offloaded on `D:\` (Rule 32, zero junctions/large folders inside Dropbox):
   - Git repo: `D:\helge\git-repos\repeatReader.git` (linked via `.git` `gitdir:` file without BOM)
   - Build/runtime mirror: `D:\helge\Prog\repeatReader` (`node_modules/` and `dist/` live there; `scripts/run-on-d.ps1` mirrors source via `robocopy /MIR` and runs `vite` / `vitest` / `tsc` on `D:\`). Never edit files directly in `D:\helge\Prog\repeatReader`.
 - Stack: TypeScript, Vite (`base: './'`), `vite-plugin-pwa`, Vitest, `fake-indexeddb`.

@@ -19,3 +19,11 @@ When practicing pronunciation, shadowing a foreign language, or memorizing text 
 3. Adjust **Speed**, **Repeat pause**, or **Voice** anytime—changes apply immediately.
 4. Tap **Next Sentence** when you are ready to move on and loop the next sentence.
 5. On mobile browsers (Chrome/Safari), use **Add to Home Screen** / **Install App** for full-screen offline use.
+
+## Live Demo
+
+- [RepeatReader on GitHub Pages](https://silidev.github.io/repeatReader/)
+
+## Tested Environment
+
+- Tested on Windows 11 with Node.js v26.13.1, Vite 6, Vitest 3, and modern Chromium-based browsers supporting the Web Speech API (`speechSynthesis`) and IndexedDB.
