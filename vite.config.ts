@@ -3,6 +3,10 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   base: './',
+  build: {
+    outDir: 'D:/helge/Prog/JS/repeatReader/dist',
+    emptyOutDir: true
+  },
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',

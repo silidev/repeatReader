@@ -1,7 +1,11 @@
 # AGENTS.md — repeatReader
 
 ## Project Overview
-- Location: `L:\Dropbox\Prog\antigravity\repeatReader`
+- Source: `L:\Dropbox\Prog\antigravity\repeatReader`
+- Offloaded on `D:\` (Regel 32):
+  - Git repo: `D:\helge\git-repos\repeatReader.git` (linked via `.git` `gitdir:` file)
+  - `node_modules`: `D:\helge\Prog\JS\repeatReader\node_modules` (linked via NTFS junction)
+  - Build output (`dist/`): `D:\helge\Prog\JS\repeatReader\dist`
 - Stack: TypeScript, Vite (`base: './'`), `vite-plugin-pwa`, Vitest, `fake-indexeddb`.
 - Purpose: Mobile-first PWA that stores texts in IndexedDB and loops one sentence at a time via Web Speech API (`speechSynthesis`) until the user advances.
 
