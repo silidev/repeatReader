@@ -4,12 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "dev": "pwsh -NoProfile -File scripts/run-on-d.ps1 vite --host 127.0.0.1 --port 5173",
+    "build": "pwsh -NoProfile -File scripts/run-on-d.ps1 tsc --noEmit && pwsh -NoProfile -File scripts/run-on-d.ps1 vite build",
+    "preview": "pwsh -NoProfile -File scripts/run-on-d.ps1 vite preview",
+    "test": "pwsh -NoProfile -File scripts/run-on-d.ps1 vitest run",
+    "test:watch": "pwsh -NoProfile -File scripts/run-on-d.ps1 vitest",
+    "typecheck": "pwsh -NoProfile -File scripts/run-on-d.ps1 tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

@@ -2,10 +2,10 @@
 
 ## Project Overview
 - Source: `L:\Dropbox\Prog\antigravity\repeatReader`
-- Offloaded on `D:\` (Regel 32):
-  - Git repo: `D:\helge\git-repos\repeatReader.git` (linked via `.git` `gitdir:` file)
-  - `node_modules`: `D:\helge\Prog\JS\repeatReader\node_modules` (linked via NTFS junction)
-  - Build output (`dist/`): `D:\helge\Prog\JS\repeatReader\dist`
+- Offloaded on `D:\` (Regel 32, zero junctions/large folders inside Dropbox):
+  - Git repo: `D:\helge\git-repos\repeatReader.git` (linked via `.git` `gitdir:` file without BOM)
+  - Build/runtime workspace: `D:\helge\Prog\JS\repeatReader` (`node_modules/` and `dist/` live there; `src/`, `tests/`, `public/` are NTFS junctions on `D:\` pointing to `L:\...`)
+  - `scripts/run-on-d.ps1` syncs root config files to `D:\` and runs `vite` / `vitest` / `tsc` there.
 - Stack: TypeScript, Vite (`base: './'`), `vite-plugin-pwa`, Vitest, `fake-indexeddb`.
 - Purpose: Mobile-first PWA that stores texts in IndexedDB and loops one sentence at a time via Web Speech API (`speechSynthesis`) until the user advances.
 
