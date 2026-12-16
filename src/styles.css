@@ -43,10 +43,39 @@ body {
   gap: 12px;
 }
 
+.title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
 .app-title {
   margin: 0;
   font-size: 1.2rem;
   font-weight: 700;
+}
+
+.update-link-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.update-link-btn:hover,
+.update-link-btn:focus-visible {
+  color: var(--accent);
+}
+
+.update-link-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .tab-bar {
@@ -151,6 +180,48 @@ body {
   display: flex;
   justify-content: space-between;
   font-size: 0.9rem;
+}
+
+.control-label {
+  font-size: 0.9rem;
+}
+
+.lang-quick-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lang-btn {
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lang-btn.is-active {
+  background: var(--accent);
+  color: #082f49;
+  border-color: var(--accent);
+}
+
+.other-langs-details {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.other-langs-details summary {
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 0;
+}
+
+.other-lang-select {
+  margin-top: 6px;
 }
 
 .control-value {

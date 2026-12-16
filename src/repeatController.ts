@@ -59,7 +59,8 @@ export function createRepeatController(
   let settings: ReaderSettings = {
     rate: clampRate(initialSettings.rate),
     pauseMs: clampPause(initialSettings.pauseMs),
-    voiceUri: initialSettings.voiceUri
+    voiceUri: initialSettings.voiceUri,
+    voiceLang: initialSettings.voiceLang
   };
   let repeatTimer: ReturnType<typeof setTimeout> | null = null;
   let sessionToken = 0;
@@ -232,14 +233,19 @@ export function createRepeatController(
   function updateSettings(partial: Partial<ReaderSettings>): void {
     const prevRate = settings.rate;
     const prevVoice = settings.voiceUri;
+    const prevLang = settings.voiceLang;
 
     settings = {
       rate: partial.rate !== undefined ? clampRate(partial.rate) : settings.rate,
       pauseMs: partial.pauseMs !== undefined ? clampPause(partial.pauseMs) : settings.pauseMs,
-      voiceUri: partial.voiceUri !== undefined ? partial.voiceUri : settings.voiceUri
+      voiceUri: partial.voiceUri !== undefined ? partial.voiceUri : settings.voiceUri,
+      voiceLang: partial.voiceLang !== undefined ? partial.voiceLang : settings.voiceLang
     };
 
-    const speechParamsChanged = settings.rate !== prevRate || settings.voiceUri !== prevVoice;
+    const speechParamsChanged =
+      settings.rate !== prevRate ||
+      settings.voiceUri !== prevVoice ||
+      settings.voiceLang !== prevLang;
     if (playbackState === 'playing' && speechParamsChanged) {
       speakCurrent();
     }

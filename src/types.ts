@@ -13,6 +13,7 @@ export interface ReaderSettings {
   rate: number;
   pauseMs: number;
   voiceUri: string;
+  voiceLang: string;
 }
 
 export interface VoiceOption {

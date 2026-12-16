@@ -10,6 +10,7 @@ import {
   saveSettings
 } from './db';
 import { createRepeatController } from './repeatController';
+import { forcePwaUpdate } from './pwaUpdate';
 import { deriveTitle, splitSentences } from './sentenceSplitter';
 import { createWebSpeechAdapter, MAX_RATE, MIN_RATE } from './speechAdapter';
 import type { TextDocument } from './types';
@@ -19,6 +20,7 @@ import {
   renderPlayerSnapshot,
   renderVoiceOptions
 } from './ui/render';
+import { getPreferredLangFromVoice, pickDefaultVoiceForLang } from './voiceFilter';
 import { createWakeLockAdapter } from './wakeLock';
 import './styles.css';
 
@@ -104,7 +106,10 @@ async function initApp(): Promise<void> {
 
   const syncVoices = () => {
     const voices = speech.getVoices();
-    renderVoiceOptions(voices, controller.getSnapshot().settings.voiceUri);
+    const current = controller.getSnapshot().settings;
+    const activeLang =
+      current.voiceLang || getPreferredLangFromVoice(voices, current.voiceUri);
+    renderVoiceOptions(voices, current.voiceUri, activeLang);
   };
   syncVoices();
   speech.onVoicesChanged(syncVoices);
@@ -177,6 +182,36 @@ async function initApp(): Promise<void> {
     const voiceUri = (event.target as HTMLSelectElement).value;
     controller.updateSettings({ voiceUri });
     void saveSettings(controller.getSnapshot().settings);
+  });
+
+  const selectLanguage = (lang: string) => {
+    const voices = speech.getVoices();
+    const voiceLang = lang === 'all' ? '' : lang;
+    const picked = voiceLang ? pickDefaultVoiceForLang(voices, voiceLang) : null;
+    const voiceUri = picked ? picked.voiceURI : '';
+    controller.updateSettings({ voiceLang, voiceUri });
+    void saveSettings(controller.getSnapshot().settings);
+    renderVoiceOptions(voices, voiceUri, voiceLang);
+  };
+
+  byId<HTMLButtonElement>('langDeBtn').addEventListener('click', () => selectLanguage('de'));
+  byId<HTMLButtonElement>('langEnBtn').addEventListener('click', () => selectLanguage('en'));
+  byId<HTMLSelectElement>('otherLangSelect').addEventListener('change', (event) => {
+    selectLanguage((event.target as HTMLSelectElement).value);
+  });
+
+  const forceUpdateBtn = byId<HTMLButtonElement>('forceUpdateBtn');
+  forceUpdateBtn.addEventListener('click', async () => {
+    forceUpdateBtn.disabled = true;
+    forceUpdateBtn.textContent = 'Updating…';
+    const result = await forcePwaUpdate();
+    if (result === 'offline') {
+      forceUpdateBtn.textContent = 'Offline';
+      setTimeout(() => {
+        forceUpdateBtn.textContent = '↻ Update';
+        forceUpdateBtn.disabled = false;
+      }, 1800);
+    }
   });
 
   byId<HTMLButtonElement>('newTextBtn').addEventListener('click', () => {

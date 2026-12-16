@@ -1,5 +1,9 @@
 # RepeatReader
 
+## In Testing
+
+- Quick speech language selection (Deutsch / English prominent, other languages collapsed) and manual PWA force-update button.
+
 ## Motivation
 
 When practicing pronunciation, shadowing a foreign language, or memorizing text line by line, normal text-to-speech players keep rushing ahead before you are ready. RepeatReader loops a single sentence over and over until you tap **Next Sentence**, letting you focus at your own pace—even down to `0.1×` speed.

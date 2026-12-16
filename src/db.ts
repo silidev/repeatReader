@@ -10,7 +10,8 @@ const ACTIVE_DOC_KEY = 'activeDocId';
 export const DEFAULT_SETTINGS: ReaderSettings = {
   rate: 1.0,
   pauseMs: 500,
-  voiceUri: ''
+  voiceUri: '',
+  voiceLang: ''
 };
 
 interface SettingEntry<T> {
@@ -126,7 +127,9 @@ export async function loadSettings(): Promise<ReaderSettings> {
     pauseMs:
       typeof entry?.value.pauseMs === 'number' ? entry.value.pauseMs : DEFAULT_SETTINGS.pauseMs,
     voiceUri:
-      typeof entry?.value.voiceUri === 'string' ? entry.value.voiceUri : DEFAULT_SETTINGS.voiceUri
+      typeof entry?.value.voiceUri === 'string' ? entry.value.voiceUri : DEFAULT_SETTINGS.voiceUri,
+    voiceLang:
+      typeof entry?.value.voiceLang === 'string' ? entry.value.voiceLang : DEFAULT_SETTINGS.voiceLang
   };
 }
 

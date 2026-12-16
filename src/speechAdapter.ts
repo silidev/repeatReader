@@ -72,7 +72,11 @@ export function createWebSpeechAdapter(): SpeechAdapter {
       if (matched) {
         utterance.voice = matched;
         utterance.lang = matched.lang;
+      } else if (settings.voiceLang) {
+        utterance.lang = settings.voiceLang;
       }
+    } else if (settings.voiceLang) {
+      utterance.lang = settings.voiceLang;
     }
 
     utterance.onend = () => {

@@ -1,4 +1,5 @@
 import type { ControllerSnapshot, TextDocument, VoiceOption } from '../types';
+import { filterVoicesByLang, getBaseLang, getOtherLanguages } from '../voiceFilter';
 
 function byId<T extends HTMLElement>(id: string): T {
   const el = document.getElementById(id);
@@ -99,23 +100,70 @@ function renderSentenceList(
   activeBtn?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
-export function renderVoiceOptions(voices: VoiceOption[], selectedUri: string): void {
+function formatLanguageLabel(code: string): string {
+  try {
+    const displayNames = new Intl.DisplayNames(['en'], { type: 'language' });
+    const name = displayNames.of(code);
+    if (name && name.toLowerCase() !== code.toLowerCase()) {
+      return `${name} (${code})`;
+    }
+  } catch {
+    // Fallback below when Intl.DisplayNames is unavailable
+  }
+  return code.toUpperCase();
+}
+
+export function renderVoiceOptions(
+  voices: VoiceOption[],
+  selectedUri: string,
+  activeLang: string
+): void {
+  const normalizedLang = getBaseLang(activeLang);
+  const langDeBtn = byId<HTMLButtonElement>('langDeBtn');
+  const langEnBtn = byId<HTMLButtonElement>('langEnBtn');
+  const otherLangSelect = byId<HTMLSelectElement>('otherLangSelect');
   const select = byId<HTMLSelectElement>('voiceSelect');
+
+  const isDe = normalizedLang === 'de';
+  const isEn = normalizedLang === 'en';
+  langDeBtn.classList.toggle('is-active', isDe);
+  langDeBtn.setAttribute('aria-pressed', String(isDe));
+  langEnBtn.classList.toggle('is-active', isEn);
+  langEnBtn.setAttribute('aria-pressed', String(isEn));
+
+  otherLangSelect.replaceChildren();
+  const allOpt = document.createElement('option');
+  allOpt.value = 'all';
+  allOpt.textContent = 'All languages';
+  otherLangSelect.appendChild(allOpt);
+
+  const otherLangs = getOtherLanguages(voices);
+  for (const code of otherLangs) {
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = formatLanguageLabel(code);
+    otherLangSelect.appendChild(opt);
+  }
+  otherLangSelect.value =
+    normalizedLang && !isDe && !isEn && otherLangs.includes(normalizedLang) ? normalizedLang : 'all';
+
+  const filteredVoices = filterVoicesByLang(voices, normalizedLang);
   select.replaceChildren();
 
   const defaultOpt = document.createElement('option');
   defaultOpt.value = '';
-  defaultOpt.textContent = voices.length > 0 ? 'System default voice' : 'Default (no voices listed)';
+  defaultOpt.textContent =
+    filteredVoices.length > 0 ? 'System default voice' : 'Default (no voices listed)';
   select.appendChild(defaultOpt);
 
-  for (const voice of voices) {
+  for (const voice of filteredVoices) {
     const opt = document.createElement('option');
     opt.value = voice.voiceURI;
     opt.textContent = `${voice.name} (${voice.lang})`;
     select.appendChild(opt);
   }
 
-  select.value = selectedUri;
+  select.value = filteredVoices.some((v) => v.voiceURI === selectedUri) ? selectedUri : '';
 }
 
 export function renderDocumentList(

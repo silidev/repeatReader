@@ -68,7 +68,8 @@ describe('repeatController', () => {
     const ctrl = createRepeatController(mocks.speech, mocks.wakeLock, {
       rate: 1.0,
       pauseMs: 400,
-      voiceUri: ''
+      voiceUri: '',
+      voiceLang: ''
     });
     ctrl.setSentences(['First.', 'Second.']);
 
@@ -95,7 +96,8 @@ describe('repeatController', () => {
     const ctrl = createRepeatController(mocks.speech, mocks.wakeLock, {
       rate: 0.02,
       pauseMs: 0,
-      voiceUri: ''
+      voiceUri: '',
+      voiceLang: ''
     });
     assertEquals(ctrl.getSnapshot().settings.rate, 0.1, 'clamped initial rate', FILE_PATH);
 
@@ -115,7 +117,8 @@ describe('repeatController', () => {
     const ctrl = createRepeatController(mocks.speech, mocks.wakeLock, {
       rate: 1.0,
       pauseMs: 200,
-      voiceUri: ''
+      voiceUri: '',
+      voiceLang: ''
     });
     ctrl.setSentences(['One.', 'Two.']);
     ctrl.play();
@@ -136,7 +139,8 @@ describe('repeatController', () => {
     const ctrl = createRepeatController(mocks.speech, mocks.wakeLock, {
       rate: 1.0,
       pauseMs: 100,
-      voiceUri: ''
+      voiceUri: '',
+      voiceLang: ''
     });
     ctrl.setSentences(['A.', 'B.', 'C.']);
 

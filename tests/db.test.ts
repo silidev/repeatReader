@@ -64,11 +64,11 @@ describe('db (IndexedDB persistence)', () => {
     const defaults = await loadSettings();
     assertEquals(defaults, DEFAULT_SETTINGS, 'returns default settings initially', FILE_PATH);
 
-    await saveSettings({ rate: 0.1, pauseMs: 1200, voiceUri: 'voice-1' });
+    await saveSettings({ rate: 0.1, pauseMs: 1200, voiceUri: 'voice-1', voiceLang: 'de' });
     const loaded = await loadSettings();
     assertEquals(
       loaded,
-      { rate: 0.1, pauseMs: 1200, voiceUri: 'voice-1' },
+      { rate: 0.1, pauseMs: 1200, voiceUri: 'voice-1', voiceLang: 'de' },
       'persists custom settings',
       FILE_PATH
     );
