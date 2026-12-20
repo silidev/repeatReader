@@ -31,3 +31,6 @@ When practicing pronunciation, shadowing a foreign language, or memorizing text 
 ## Tested Environment
 
 - Tested on Windows 11 with Node.js v26.13.1, Vite 6, Vitest 3, and modern Chromium-based browsers supporting the Web Speech API (`speechSynthesis`) and IndexedDB.
+
+## More Tools
+- Browse all my open-source web, Windows & Antigravity tools at [silidev.github.io](https://silidev.github.io/).
